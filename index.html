@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Management System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Product Management System</h1>
+
+<a href="/add" class="btn">
+Add Product
+</a>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Product Name</th>
+    <th>Category</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Action</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+    <td>{{ product[0] }}</td>
+    <td>{{ product[1] }}</td>
+    <td>{{ product[2] }}</td>
+    <td>{{ product[3] }}</td>
+    <td>{{ product[4] }}</td>
+
+    <td>
+
+    <a href="/edit/{{ product[0] }}">
+    Edit
+    </a>
+
+    |
+
+    <a href="/delete/{{ product[0] }}"
+    onclick="return confirm('Delete Product?')">
+    Delete
+    </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
